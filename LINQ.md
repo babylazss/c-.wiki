@@ -34,6 +34,36 @@ select r;
 WhereOfType<TResult>筛选操作符定义了返回元素条件
 
 
+Select和SelectMany 投射操作符用于把对象转换为另一个类型的新对象。
+
+等等。。。
+
+### 用索引筛选
+
+
+并不是所有的查询都可以用linQ来完成。
+
+
+### 类型筛选
+
+objectI] data = ( "° ne"` 2` 3' “Ⅱ￡our"` "￡ ive"、 6 )氵
+var query = data.ofType(string)()；
+foreach (var s in query)
+(
+Console。 WriteLine〈 s)`
+)
+
+
+### 复合的from子句
+
+。。。。。
+# 未看
+
+
+
+
+
+
 
 
 
