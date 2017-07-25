@@ -244,6 +244,127 @@ CommittableSamples的CommittableTransaction（）方法：
 
 事务的升级需要启动分布式事务协调器（DTC），启动Component Services MMC插件就可以看到运行在系统上的所有DTC事务
 
+## 依赖事务
+
+使用依赖事务可以影响多个线程的某个事务，会依靠另一个事务，并影响事务的结果
+
+   public class v
+    {
+        static void DependentTransaction()
+        {
+            var tx=new CommittableTransaction();
+            Utilities.DisplayTransactionInfomation("",tx.TransactionInformation);
+            try {	        
+		new Thread(TxThread).Start(tx.DependentClone(DependentCloneOption.BlockCommitUntilComplete));
+                if (Utilities.AbortTx())
+	{
+		 throw new ApplicationException("");
+	}
+	}
+	catch (Exception e)
+	{
+		
+		Console.WriteLine(e.Message);
+        tx.Rollback();
+	}
+
+
+            Utilities.DisplayTransactionInfomation("",tx.TransactionInformation);
+        }
+        static void TxThread(object obj)
+        {
+            DependentTransaction tx= obj as DependentTransaction;
+            Utilities.DisplayTransactionInfomation("",tx.TransactionInformation);
+            Thread.Sleep(3000);
+            tx.Complete();
+            Utilities.DisplayTransactionInfomation("",tx.TransactionInformation);
+        }
+    }
+## 环境事务
+
+使用环境事务不需要手动用连接登记事务，
+
+可以创建CommittableTransaction对象，把它赋予Transaction.Current属性
+另一种方法是使用TransactionScope类:Complete()方法设置事务作用域的成功位，Dispose（）完成该作用域，如果该作用域与根作用域相关就回滚
+
+        static void TransactionScope()
+        {
+            using(var scope=new TransactionScope()){
+		    Transaction.Current.TransactionCompleted+=onTransactionCompleted;
+                Utilities.DisplayTransactionInfomation("",Transaction.Current.TransactionInformation);
+                var s1=new student{
+                    FirstName="",
+                    LastName="",
+                    company=""
+                  
+                };
+                var db=new studenDAl();
+                db.AddStudent(s1);
+                if (!Utilities.AbortTx())
+	{
+		 scope.Complete();
+	}
+
+                else
+                {
+                    Console.WriteLine("");
+                    scope.Dispose();
+                }
+	}
+        }
+
+
+## 嵌套的作用域和环境事务
+
+使用TransactionScope类还可以嵌套作用域。嵌套的作用域可以直接位于原来的作用域
+
+
+## 多线程和环境事务
+
+## 隔离级别
+如果不完全隔离事务外部的作用域，可能出现问题，问题有三类：
+脏读：另一个事务可以读取在一个事务中改变的记录
+不可重复读：
+幻读：当读取一个范围内的信息
+
+
+隔离级别用IsolationLevel枚举定义
+
+## 自定义资源管理器
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
