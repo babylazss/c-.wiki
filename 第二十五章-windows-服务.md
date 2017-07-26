@@ -36,10 +36,12 @@
 
 ## 创建服务的核心功能
 
+## ServicesBase类
+
+ServicesBase是所有用.net FramWork开发的windows服务的基类
 
 
-
-
+# 以下的未看完
 
 
 
